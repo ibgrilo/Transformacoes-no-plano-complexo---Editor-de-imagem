@@ -1,126 +1,126 @@
-# Transformações no Plano Complexo - Editor de Imagem
+# Complex Plane Transformations - Image Editor
 
-Aplicação que visualiza transformações de funções complexas aplicadas a imagens, mostrando como diferentes funções matemáticas distorcem o espaço bidimensional.
+Application that visualizes complex function transformations applied to images, showing how different mathematical functions distort two-dimensional space.
 
-## 📋 Descrição
+## 📋 Description
 
-Este projeto aplica transformações do plano complexo a imagens digitais, permitindo visualizar como funções matemáticas complexas "deformam" uma imagem. O resultado é apresentado lado a lado: imagem original e imagem transformada, com grades sobrepostas que mostram a distorção do espaço.
+This project applies complex plane transformations to digital images, allowing you to visualize how complex mathematical functions "deform" an image. The result is presented side by side: original image and transformed image, with overlaid grids showing the space distortion.
 
-## 🎯 Funcionalidades
+## 🎯 Features
 
-- Aplicação de funções complexas a imagens
-- Visualização comparativa (antes/depois)
-- Grade de referência sobreposta para visualizar distorções
-- Interpolação linear para mapeamento de pixels
-- Suporte a múltiplas funções matemáticas
+- Application of complex functions to images
+- Comparative visualization (before/after)
+- Reference grid overlay to visualize distortions
+- Linear interpolation for pixel mapping
+- Support for multiple mathematical functions
 
-## 🚀 Como Usar
+## 🚀 How to Use
 
-### Pré-requisitos
+### Prerequisites
 
 ```bash
 pip install numpy matplotlib pillow scipy
 ```
 
-### Execução
+### Execution
 
-1. Coloque sua imagem na pasta `imgs/`
-2. Execute o script:
+1. Place your image in the `imgs/` folder
+2. Run the script:
 
 ```bash
 python main.py
 ```
 
-## ⚙️ Configurações
+## ⚙️ Configuration
 
-### Alterar a Função de Transformação
+### Change the Transformation Function
 
-Na linha 28, modifique a variável `zFuncao`:
+At line 28, modify the `zFuncao` variable:
 
 ```python
-# Exemplos:
-zFuncao = z**2                    # Quadrática (espiral)
-zFuncao = 1/z                     # Inversão
-zFuncao = np.exp(z)               # Exponencial
-zFuncao = np.log(z + epsilon)     # Logarítmica
-zFuncao = np.cos(z)               # Cosseno
-zFuncao = np.tan(z)               # Tangente
-zFuncao = np.sqrt(z + epsilon)    # Raiz quadrada
+# Examples:
+zFuncao = z**2                    # Quadratic (spiral)
+zFuncao = 1/z                     # Inversion
+zFuncao = np.exp(z)               # Exponential
+zFuncao = np.log(z + epsilon)     # Logarithmic
+zFuncao = np.cos(z)               # Cosine
+zFuncao = np.tan(z)               # Tangent
+zFuncao = np.sqrt(z + epsilon)    # Square root
 ```
 
-### Ajustar o Zoom (linhas 21-22)
+### Adjust Zoom (lines 21-22)
 
 ```python
 x = np.linspace(-5, 5, w)    # Zoom out
 x = np.linspace(-1, 1, w)    # Zoom in
 ```
 
-### Configurações Visuais (linhas 8-9)
+### Visual Settings (lines 8-9)
 
 ```python
-gerarMalhaSobreposta = True   # Mostrar/ocultar grade
-modoComparacaoDireta = False  # Mesma escala nos dois gráficos
+gerarMalhaSobreposta = True   # Show/hide grid
+modoComparacaoDireta = False  # Same scale on both plots
 ```
 
-### Densidade da Grade (linhas 53, 55, 70, 72)
+### Grid Density (lines 53, 55, 70, 72)
 
 ```python
-for i in range(0, xGrade.shape[0], 10):  # Grade mais densa
-for i in range(0, xGrade.shape[0], 50):  # Grade mais espaçada
+for i in range(0, xGrade.shape[0], 10):  # Denser grid
+for i in range(0, xGrade.shape[0], 50):  # Sparser grid
 ```
 
-## 📊 Como Funciona
+## 📊 How It Works
 
-1. **Carregamento**: A imagem é convertida em matriz RGB
-2. **Mapeamento**: Cada pixel é associado a um número complexo (z = x + yi)
-3. **Transformação**: Aplica-se a função complexa f(z)
-4. **Interpolação**: As cores são remapeadas para as novas posições
-5. **Visualização**: Exibe original e transformada com grades de referência
+1. **Loading**: Image is converted to RGB matrix
+2. **Mapping**: Each pixel is associated with a complex number (z = x + yi)
+3. **Transformation**: Complex function f(z) is applied
+4. **Interpolation**: Colors are remapped to new positions
+5. **Visualization**: Displays original and transformed with reference grids
 
-## 📁 Estrutura do Projeto
+## 📁 Project Structure
 
 ```
-📦 Transformações no Espaço Imagem
-├── 📜 main.py              # Script principal
-├── 📂 imgs/                # Pasta de imagens
+📦 Complex Plane Transformations
+├── 📜 main.py              # Main script
+├── 📂 imgs/                # Images folder
 │   └── 🖼️ ravenaInTheBox.jpg
 └── 📄 README.md
 ```
 
-## 🔬 Exemplos de Funções
+## 🔬 Function Examples
 
-| Função | Efeito Visual |
-|--------|---------------|
-| `z**2` | Espiral, duplicação angular |
-| `1/z` | Inversão, vira do avesso |
-| `exp(z)` | Expansão exponencial |
-| `log(z)` | Compressão logarítmica |
-| `sin(z)` | Ondulação periódica |
-| `tan(z)` | Distorção intensa com polos |
+| Function | Visual Effect |
+|----------|---------------|
+| `z**2` | Spiral, angular duplication |
+| `1/z` | Inversion, turns inside out |
+| `exp(z)` | Exponential expansion |
+| `log(z)` | Logarithmic compression |
+| `sin(z)` | Periodic undulation |
+| `tan(z)` | Intense distortion with poles |
 
-## 🛠️ Tecnologias
+## 🛠️ Technologies
 
 - **Python 3.x**
-- **NumPy**: Operações com arrays e números complexos
-- **Matplotlib**: Visualização gráfica
-- **Pillow**: Processamento de imagens
-- **SciPy**: Interpolação de dados
+- **NumPy**: Array operations and complex numbers
+- **Matplotlib**: Graphical visualization
+- **Pillow**: Image processing
+- **SciPy**: Data interpolation
 
-## 📝 Notas
+## 📝 Notes
 
-- O parâmetro `epsilon` evita divisões por zero em funções como `log(z)` e `1/z`
-- A interpolação linear pode gerar artefatos em transformações muito extremas
-- Imagens maiores podem demorar mais para processar
+- The `epsilon` parameter prevents division by zero in functions like `log(z)` and `1/z`
+- Linear interpolation may generate artifacts in very extreme transformations
+- Larger images may take longer to process
 
-## 🤝 Contribuindo
+## 🤝 Contributing
 
-Sinta-se à vontade para experimentar diferentes funções e compartilhar seus resultados!
+Feel free to experiment with different functions and share your results!
 
-## 📄 Licença
+## 📄 License
 
-Projeto de código aberto para fins educacionais.
+Open source project for educational purposes.
 
 ---
 
-**Autor**: Igor Grilo  
+**Author**: Igor Grilo  
 **GitHub**: [@ibgrilo](https://github.com/ibgrilo)
